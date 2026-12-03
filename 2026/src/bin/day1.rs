@@ -1,5 +1,5 @@
-use std::{fs, io};
 use std::collections::HashMap;
+use std::fs;
 
 fn main() {
     p1();
@@ -19,7 +19,7 @@ fn p1() {
     let mut entries = Vec::from_iter(id_count.into_iter());
     entries.sort_by(|a, b| usize::cmp(&b.1, &a.1));
     let (a, b, c) = (entries[0].0, entries[1].0, entries[2].0);
-    println!("{} {} {} = {}", a, b, c, a*b*c);
+    println!("{} {} {} = {}", a, b, c, a * b * c);
 }
 
 fn p2() {
@@ -35,6 +35,10 @@ fn p2() {
     let mut entries = Vec::from_iter(id_count.into_iter());
     entries.sort_by(|a, b| usize::cmp(&b.1, &a.1));
     let nentries = entries.len();
-    let (a, b, c) = (entries[nentries-1].0, entries[nentries-2].0, entries[nentries-3].0);
-    println!("{} {} {} = {}", a, b, c, a*b*c);
+    let (a, b, c) = (
+        entries[nentries - 1].0,
+        entries[nentries - 2].0,
+        entries[nentries - 3].0,
+    );
+    println!("{} {} {} = {}", a, b, c, a * b * c);
 }
